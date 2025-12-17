@@ -2,6 +2,23 @@
 
 A collection of specialized Claude Code plugins providing domain-specific capabilities through agent-based workflows.
 
+## Quick Start
+
+1. **Add the marketplace** to Claude Code:
+   ```
+   claude plugin marketplace add https://gitlab.cee.redhat.com/gryan/gryan-claude-plugins.git
+   ```
+
+2. **Install the FIPS compliance checker plugin**:
+   ```
+   claude plugin install fips-compliance-checker@gryan-claude-plugins
+   ```
+
+3. **Run a scan**:
+   ```
+   claude "Scan this project for FIPS compliance"
+   ```
+
 ## Adding This Marketplace
 
 From within a Claude Code session, add this marketplace using the following slash command:
