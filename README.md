@@ -19,6 +19,11 @@ A collection of specialized Claude Code plugins providing domain-specific capabi
    claude "Scan this project for FIPS compliance"
    ```
 
+4. **Collect feedback to report issues**:
+   ```
+   python3 ~/.claude/plugins/marketplaces/gryan-claude-plugins/fips-compliance-checker/scripts/collect-feedback.py
+   ```
+
 ## Adding This Marketplace
 
 From within a Claude Code session, add this marketplace using the following slash command:
