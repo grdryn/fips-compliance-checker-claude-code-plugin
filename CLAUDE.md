@@ -254,3 +254,6 @@ The FIPS agent follows a strict 6-phase scanning process:
 - HIGH: Security-critical operations using non-compliant algorithms
 - MEDIUM: Approved algorithms without provider verification
 - LOW: Configuration improvements or best practices
+
+**Project-Defined Exclusions**:
+Developers using this plugin in their own projects can configure scan exclusions (paths, file patterns, finding suppressions) by adding a `## FIPS Compliance Checker Exclusions` section to their project's `CLAUDE.md`. The agent automatically reads this before scanning and lists all applied exclusions in the report for auditability. See the plugin [README "Configuring Exclusions" section](fips-compliance-checker/README.md#configuring-exclusions) for format details and worked examples.

@@ -103,6 +103,52 @@ The agent proactively activates when you mention:
 - Compilation flags affecting FIPS
 - Environment variables
 
+## Configuring Exclusions
+
+You can configure project-specific exclusions by adding a section to your **project's own `CLAUDE.md`** file (not this plugin repository's `CLAUDE.md`). Claude Code automatically loads `CLAUDE.md` and surfaces it to all agents, so the FIPS compliance checker will pick up your exclusions without any additional tooling.
+
+Exclusions are version-controlled alongside your code, so the whole team shares them.
+
+### How to Add Exclusions
+
+Add a `## FIPS Compliance Checker Exclusions` section to your project's `CLAUDE.md`:
+
+```markdown
+## FIPS Compliance Checker Exclusions
+
+The following paths and patterns should be excluded from FIPS compliance scanning:
+- `vendor/` — third-party vendored code, not under our control
+- `legacy/compat.py` — MD5 used here for non-security checksum only (cache busting)
+- `tools/` — developer utilities, not deployed to production
+
+Suppress finding: use of MD5 in `src/cache/etag.py` is intentional and non-security.
+```
+
+### Common Exclusion Patterns
+
+**Skipping a directory:**
+```markdown
+- `vendor/` — vendored third-party dependencies
+- `legacy/` — legacy compatibility shims, not deployed to production
+```
+
+**Skipping files by pattern:**
+```markdown
+- `*_compat.py` — backward-compatibility shims that cannot be changed
+- `internal/tools/*.go` — developer tooling, not part of the production binary
+```
+
+**Suppressing a specific finding with rationale:**
+```markdown
+Suppress finding: MD5 in `src/cache/etag.py` is used only for HTTP ETag generation
+(cache busting), not for any security-sensitive operation. The `usedforsecurity=False`
+flag is set but the scanner still flags it — this is a known false positive.
+```
+
+### Auditability
+
+All applied exclusions are listed in the scan report's metadata section so you always have a clear record of what was skipped and why. This keeps the output auditable even when paths or findings are suppressed.
+
 ## Default Exclusions
 
 By default, the scanner excludes non-production code from analysis to focus on actual runtime compliance issues. The following patterns are automatically excluded:
